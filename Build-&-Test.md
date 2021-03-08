@@ -6,7 +6,7 @@
 
 ***
 
-后端	        Spring	                  Maven/Junit
+后端	        Java EE	                  Maven/Junit
 
 ***
 
@@ -14,7 +14,7 @@
 
 ***
 
-移动端	        Android	                  Maven/ Monkey
+移动端	        Android Studio               Maven/ Monkey
 
 
 
