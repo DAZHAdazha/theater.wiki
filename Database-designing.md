@@ -65,7 +65,7 @@
 
 （4）User
 
-| key    | meaning  | type |length| range     |
+| key    | meaning  | type  |length| range    |
 | ------ | ---------------- | -------- | ---- | 
 | UID    | user ID          | CHAR(60) | 60   |          
 | Utoken | login status     | bool     |      |          
