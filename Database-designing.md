@@ -63,10 +63,10 @@
 | Stype | seat type | int  | 4    | 0-32767  |
 | Shall | location  | int  | 4    | 0-32767  |
 
-（4）User
+(4)User
 
-| key    | meaning  | type  |length    | range|
-| ------ | ---------------- | -------- | ---- | 
+| key    | meaning  | type  |length    |range|
+| ------ | ---------|-------| -------- | ---- | 
 | UID    | user ID          | CHAR(60) | 60   |          
 | Utoken | login status     | bool     |      |          
 
