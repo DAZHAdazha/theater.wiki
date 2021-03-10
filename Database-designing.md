@@ -6,7 +6,6 @@
 
  (1) Movie information: Movie name, director, actors and actresses, Movie brief, Language, time, date, price, ticket number, poster, seat numbers, movie categories
 
-（2）座位信息：座位类别、座位票价、座位编号
 
  (2) Seat information: Seat categories, seat prices, seat number
 
