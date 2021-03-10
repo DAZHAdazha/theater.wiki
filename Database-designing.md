@@ -1,12 +1,14 @@
-# 数据库设计
+# Database designing
 
-业务层主要使用MySQL数据
+## Business layer should be the focus on data in MySQL
 
-### 1.数据需求
+### 1.data requirement
 
-（1）影片信息：电影名称、导演、演员、电影简介、语言、片场（分钟）、放映日期、价格、票数、作为编号（1-300）、海报、硬座数量、软座数量、情侣座数量、电影类别
+ (1) Movie information: Movie name, director, actors and actresses, Movie brief, Language, time, date, price, ticket number, poster, seat numbers, movie categories
 
 （2）座位信息：座位类别、座位票价、座位编号
+
+ (2) Seat information: Seat categories, seat prices, seat number
 
 （3）折扣信息：折扣类型
 
