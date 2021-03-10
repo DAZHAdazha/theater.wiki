@@ -9,77 +9,77 @@
 
  (2) Seat information: Seat categories, seat prices, seat number
 
-（3）折扣信息：折扣类型
+ (3) discount information: discount classes
 
-（4）订票信息：电影名称、放映日期、放映时间、放映大厅、座位号、票价（单价）、折后价格、订票数量、票数总价、折扣类型
+ (4) booking information: movie name, date, time, hall, seat number, price, price after discount, ticket number, the total price, discount class
 
-（5）登记类型：用户类型、用户名、用户密码、姓名、性别
+ (5) booking category: user category, username, password, name, gender
 
-（6）电影类型：电影类型
+ (6) film category: film category
 
-（7）会员信息：会员类型、会员折扣、会员姓名、会员身份证号码、会员联系电话
+ (7) VIP information: VIP category, VIP discount, VIP name, VIP ID number, VIP contact
 
-（8）会员类型：会员类型
+ (8) VIP category: VIP category
 
-（9）放映时间：放映时间、放映大厅
+ (9) time: time, hall
 
-（10）放映大厅：放映大厅编号
+ (10) hall: hall number
 
-### 2.主干业务表设计
+### 2.main table design
 
-（1）films(电影信息表)
+（1）films
 
-| 键名           | 含义            | 类型            | 长度 | 取值范围 |
+| key            | meaning         | type       |length| range    |
 | -------------- | --------------- | --------------- | ---- | -------- |
-| IMDBid（主键） | IMDB影库影片id  | VARCHAR(36)     | 36   |          |
-| FFilmName      | 电影名称        | Navarchar(30)   | 50   |          |
-| FDire          | 导演            | Navarchar(30)   | 30   |          |
-| Fplayer        | 主演            | Navarchar(200)  | 200  |          |
-| FIntro         | 简介            | Navarchar(1000) | 1000 |          |
-| Flanguage      | 音轨语言        | Nvarchar(10)    | 10   |          |
-| FTime          | 时常（sec）     | BIGINT          | 8    | 2^63-1   |
-| FDate          | 上映日期        | Date            | 50   |          |
-| Fprice         | 票房票价        | Float           | 4    | 0-32767  |
-| FNum           | 计划销量        | int             | 4    | 0-32767  |
-| Fpicurl        | 海报图链接      | VARCHAR(50)     | 50   |          |
-| LTIME          | 上映时间（sec） | int             | 4    | 0-32767  |
+| IMDBid(primary)| IMDB id         | varchar(36)     | 36   |          |
+| FFilmName      | name            | varchar(30)     | 50   |          |
+| FDire          | director        | varchar(30)     | 30   |          |
+| Fplayer        | staring         | varchar(200)    | 200  |          |
+| FIntro         | brief           | varchar(1000)   | 1000 |          |
+| Flanguage      | language        | varchar(10)      | 10   |          |
+| FTime          | time（sec）     | BIGINT          | 8    | 2^63-1   |
+| FDate          | date            | Date            | 50   |          |
+| Fprice         | ticket office   | Float           | 4    | 0-32767  |
+| FNum           | planning        | int             | 4    | 0-32767  |
+| Fpicurl        | poster url      | varchar(50)     | 50   |          |
+| LTIME          | launch time(sec)| int             | 4    | 0-32767  |
 
 
 ​	  
 
-(2) halls(影厅表)
+(2) halls
 
-| 键名   | 含义     | 类型 | 长度 | 取值范围 |
+| key    | meaning  | type |length| range    |
 | ------ | -------- | ---- | ---- | -------- |
-| HID    | 影厅序号 | int  | 4    | 0-32767  |
-| HType  | 影厅类别 | int  | 4    | 0-32767  |
-| HSeats | 座位数   | int  | 4    | 0-32767  |
+| HID    | number   | int  | 4    | 0-32767  |
+| HType  | type     | int  | 4    | 0-32767  |
+| HSeats | numbers  | int  | 4    | 0-32767  |
 
 (3) Seats
 
-| 键名  | 含义       | 类型 | 长度 | 取值范围 |
-| ----- | ---------- | ---- | ---- | -------- |
-| SID   | 座位序号   | int  | 4    | 0-32767  |
-| Stype | 座位类别   | int  | 4    | 0-32767  |
-| Shall | 座位所在厅 | int  | 4    | 0-32767  |
+| key    | meaning  | type |length| range    |
+| ----- | ----------| ---- | ---- | -------- |
+| SID   | seat ID   | int  | 4    | 0-32767  |
+| Stype | seat type | int  | 4    | 0-32767  |
+| Shall | location  | int  | 4    | 0-32767  |
 
-（4）User（用户状态表）
+（4）User
 
-| 键名   | 含义             | 类型     | 长度 | 取值范围 |
-| ------ | ---------------- | -------- | ---- | -------- |
-| UID    | 用户ID           | CHAR(60) | 60   |          |
-| Utoken | 用户登录鉴权状态 | bool     |      |          |
+| key    | meaning  | type |length| range     |
+| ------ | ---------------- | -------- | ---- | 
+| UID    | user ID          | CHAR(60) | 60   |          
+| Utoken | login status     | bool     |      |          
 
-（5）Seals （订票信息）
+（5）Sell 
 
-| 键名     | 含义            | 类型        | 长度 | 取值范围 |
+| key      | meaning         | type        |length| range    |
 | -------- | --------------- | ----------- | ---- | -------- |
-| Tid      | 订单号          | BIGINT      | 8    | 2^63-1   |
-| TImdb    | 电影uuid        | VARCHAR(36) | 36   |          |
-| Ttime    | 开映时间（sec） | BIGINT      | 8    | 2^63-1   |
-| TSeat    | 订单座位        | int         | 4    | 0-32767  |
-| Tuid     | 用户ID          | CHAR(60)    | 60   |          |
-| Tpay     | 实付票价        | FLOAT       | 4    | 0-1000.  |
-| Tmethod  | 售票渠道        | int         | 4    | 0-32767  |
-| Taccount | 折扣            | float       | 4    | 0-1      |
+| Tid      | ticket id       | BIGINT      | 8    | 2^63-1   |
+| TImdb    | movie uuid      | varchar(36) | 36   |          |
+| Ttime    | start time(sec) | BIGINT      | 8    | 2^63-1   |
+| TSeat    | order seat      | int         | 4    | 0-32767  |
+| Tuid     | user ID         | CHAR(60)    | 60   |          |
+| Tpay     |pay after discount| FLOAT       | 4    | 0-1000.  |
+| Tmethod  | selling way     | int         | 4    | 0-32767  |
+| Taccount | discount        | float       | 4    | 0-1      |
 
